@@ -1,5 +1,15 @@
 # LaunchFlow — Session Summary
 
+## Short Summary
+
+The prototype had three bugs that broke the core path entirely: `generatePage` read the wrong response field and crashed, `savePage` sent wrong field names so every save returned an error, and `openPage` left a stale flag that ghosted subsequent guards. Fixed all three.
+
+Beyond the bugs, the generated HTML was template-identical across all offers — same card copy, same CTA, same structure regardless of what was selected. Rewrote `buildLandingPageHtml` to derive copy from each offer's actual angle and audience: h1 becomes the value prop, CTA text is offer-specific, card bodies vary per offer, and user notes surface visibly rather than as a labeled debug box. Also fixed a brittle `offerId` extraction that would have broken for any offer ID with a non-standard segment count.
+
+The slice now works end-to-end: select offer → enter notes → generate → preview → save → reopen. localStorage restores the last open page per offer on return.
+
+---
+
 ## What Path Works End-to-End
 
 Select an offer → enter hook notes → generate landing page → preview HTML in iframe → save → reopen from sidebar. localStorage remembers the last open page per offer and restores it on next visit.
